@@ -13,7 +13,7 @@ hugo server
 | --- | --- |
 | `content/<lang>/` | the pages, and the manual in `manual/`. The texts of the home page, the features and the skins are at the top of their files |
 | `i18n/<lang>.toml` | the words of the layouts |
-| `data/` | the last release and the list of the plugins, written by `tools/update.py` |
+| `data/` | the last release, the beta or release candidate that follows it, and the list of the plugins, written by `tools/update.py` |
 | `shots/shots.toml` | how each picture is taken: settings, steps, positions |
 | `assets/shots/<lang>/` | the pictures, written by `tools/shots.py` |
 | `themes/power-llama/` | the look, with two skins: that of the program, and Llamelody. The colors are at the top of `assets/css/style.css` |

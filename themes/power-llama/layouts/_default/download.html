@@ -19,6 +19,25 @@
   </section>
 {{ end }}
 </div>
+{{- /* A beta or a release candidate that comes after this release: data/test.json, empty when there is none. */ -}}
+{{ with hugo.Data.test }}
+{{ $test := . }}
+<section class="wrap test-version" id="test">
+  <div class="window">
+    <div class="titlebar"><h2>{{ T "test_title" (dict "Version" .version) }}</h2></div>
+    <div class="screen">
+      <p>{{ T "test_text" }}</p>
+      {{ range $.Params.systems }}
+      <p><strong>{{ .name }}</strong>{{ range .files }}
+        {{ $name := printf "power-llama-%s-%s" $test.version .file }}
+        {{ if not (index $test.files $name) }}{{ errorf "%s is not in the release %s" $name $test.version }}{{ end }}
+        · <a href="{{ site.Params.project }}/releases/download/v{{ $test.version }}/{{ $name }}">{{ .file }}</a>{{ end }}</p>
+      {{ end }}
+      <p class="quiet"><a href="{{ site.Params.project }}/releases/tag/v{{ .version }}">{{ T "whats_new" }}</a> · <a href="{{ site.Params.project }}/issues">{{ T "issues" }}</a></p>
+    </div>
+  </div>
+</section>
+{{ end }}
 <div class="wrap page">
   {{ partial "window.html" (dict "title" (T "first_start") "text" .Content "class" "prose") }}
 </div>

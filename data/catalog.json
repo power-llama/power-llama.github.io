@@ -178,6 +178,44 @@
       "sha256": "6be6456c402ce047dcfbe32e91f76dddd31e116b0d5682ebf6337ebd881586d9"
     },
     {
+      "id": "sid",
+      "kind": "formats",
+      "name": "SID files",
+      "description": "Plays the music of the Commodore 64. Each song of a file has its own line in the playlist.",
+      "version": "1.0.0",
+      "interface": 5,
+      "license": "GPL-3.0-or-later",
+      "formats": [
+        {
+          "name": "SID",
+          "extensions": [
+            "sid"
+          ],
+          "types": [
+            "audio/prs.sid"
+          ],
+          "signatures": [
+            {
+              "at": 0,
+              "bytes": "50534944"
+            },
+            {
+              "at": 0,
+              "bytes": "52534944"
+            }
+          ]
+        }
+      ],
+      "translations": {
+        "fr": {
+          "name": "Fichiers SID",
+          "description": "Joue la musique du Commodore 64. Chaque morceau d'un fichier a sa propre ligne dans la liste de lecture."
+        }
+      },
+      "size": 193834,
+      "sha256": "37b46a6bcd1651fe872bc06fbc8a89fc1265603791936e74e2eb2de1464f67e0"
+    },
+    {
       "id": "sound-effects",
       "kind": "effects",
       "name": "Sound effects",

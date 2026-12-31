@@ -19,6 +19,8 @@ Please share your work in [power-llama/i18n](https://github.com/power-llama/i18n
 
 At launch, the splash screen looks for a new version, checks it, installs it, and starts it. **Update the program automatically** turns this off, and **Check for updates...** looks for one now.
 
+With version 1.0.0-beta1 and later, **Also receive test versions (betas and release candidates)** installs the next version early, to try it. It is off by default. A player that is already a test version always gets the next ones, up to the final version. When there is one, it is on the [download page](/download).
+
 On macOS, the player only updates itself once it is in the Applications folder. On Windows, it must be in a folder that you can write to.
 
 ## What it asks the Internet {#internet}

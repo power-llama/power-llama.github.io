@@ -226,6 +226,7 @@ figcaption { margin-top: 8px; color: var(--dim); font-size: 0.88rem; }
 .main-file small { display: block; margin-top: 4px; font: 0.85rem system-ui, sans-serif; }
 .system .other { position: relative; z-index: 1; display: block; margin-top: 14px; }
 .system .over { position: relative; z-index: 1; }
+.test-version { margin-top: 20px; }
 
 .manual { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; padding-block: 32px 56px; }
 .contents { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow-y: auto; font-size: 0.93rem; scrollbar-width: thin; }
