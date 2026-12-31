@@ -1,0 +1,27 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ "/" | relLangURL }}">
+      <img src="{{ "images/logo.svg" | relURL }}" alt="" width="34" height="34">
+      <span>Power Llama</span>
+    </a>
+    <nav class="main-nav" aria-label="{{ T "menu" }}">
+      {{ $page := . -}}
+      {{ range sort (where site.Home.Pages ".Params.menu_weight" "ne" nil) ".Params.menu_weight" -}}
+      <a href="{{ .RelPermalink }}"{{ if or (eq . $page) ($page.IsDescendant .) }} class="active" aria-current="{{ if eq . $page }}page{{ else }}true{{ end }}"{{ end }}>{{ .LinkTitle }}</a>
+      {{ end -}}
+    </nav>
+    {{ if .Translations -}}
+    <details class="languages">
+      <summary title="{{ T "language" }}">{{ site.Language.Label }}</summary>
+      <ul>
+        {{ range .AllTranslations }}<li><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}"{{ if eq .Language.Locale site.Language.Locale }} class="active" aria-current="true"{{ end }}>{{ .Language.Label }}</a></li>
+        {{ end }}
+      </ul>
+    </details>
+    {{ end -}}
+    <button class="skin-switch" type="button" role="switch" aria-checked="false" aria-label="{{ T "skin_switch" }}" title="{{ T "skin_switch" }}">
+      <span class="slide" aria-hidden="true"><span class="thumb"></span></span>
+    </button>
+  </div>
+  <div class="garland" aria-hidden="true">{{ range seq 24 }}<i></i>{{ end }}</div>
+</header>

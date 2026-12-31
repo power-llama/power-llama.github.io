@@ -1,0 +1,5 @@
+{{ define "main" }}
+<div class="wrap page">
+  {{ partial "window.html" (dict "title" "404" "level" 1 "text" (T "lost" | markdownify)) }}
+</div>
+{{ end }}

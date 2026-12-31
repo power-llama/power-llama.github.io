@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- /* The list is that of the program: data/catalog.json, written by tools/update.py. */ -}}
+<div class="wrap page-head"><h1>{{ .Title }}</h1>{{ .Content }}</div>
+<div class="wrap items">
+{{ $lang := site.Language.Locale }}
+{{ range hugo.Data.catalog.plugins }}
+  {{ $more := index $.Params.more .id | default dict }}
+  {{- /* What the plugin does not translate, plugins.md can. */ -}}
+  {{ $translated := index (.translations | default dict) $lang }}
+  {{ $texts := $translated | default . }}
+  <article class="window item" id="{{ .id }}">
+    <div class="titlebar"><h2>{{ $texts.name }}</h2></div>
+    <div class="item-inner">
+      <div class="screen">
+        <p>{{ if $translated }}{{ $texts.description }}{{ else }}{{ $more.description | default .description }}{{ end }}</p>
+        {{ with $more.text }}{{ $.RenderString (dict "display" "block") . }}{{ end }}
+        <dl>
+          {{ with .formats }}{{ $names := slice }}{{ range . }}{{ range .extensions }}{{ $names = $names | append (printf ".%s" .) }}{{ end }}{{ end }}<dt>{{ T "plays" }}</dt><dd>{{ delimit $names ", " }}</dd>{{ end }}
+          {{ with $texts.offers | default .offers }}<dt>{{ T "has" }}</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+          {{ with .servers }}<dt>{{ T "connects" }}</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+          <dt>{{ T "about" }}</dt><dd>{{ T "plugin_about" (dict "Version" .version "Size" (math.Round (div .size 1000.0)) "License" .license) }}</dd>
+        </dl>
+        {{ with $more.manual }}{{ $parts := split . "#" }}<p><a href="{{ (site.GetPage (printf "/manual/%s" (index $parts 0))).RelPermalink }}{{ with index $parts 1 }}#{{ . }}{{ end }}">{{ T "in_manual" }}</a></p>{{ end }}
+        {{ partial "install.html" (dict "name" $texts.name "address" (printf "%s/plugins/raw/refs/heads/main/packages/%s-%s.llama" site.Params.organization .id .version)) }}
+      </div>
+      {{ with $more.shots }}<div class="gallery{{ if gt (len .) 1 }} many{{ end }}">{{ range . }}{{ partial "shot.html" (dict "name" .name "caption" .caption) }}{{ end }}</div>{{ end }}
+    </div>
+  </article>
+{{ end }}
+</div>
+{{ end }}

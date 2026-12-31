@@ -1,0 +1,70 @@
+baseURL = "https://power-llama.github.io/"
+title = "Power Llama"
+theme = "power-llama"
+disableKinds = ["taxonomy", "term", "RSS"]
+defaultContentLanguage = "en"
+enableRobotsTXT = true
+
+# A language: see README.md. `locale` is its code in the program. The menu comes from the pages.
+
+[params]
+  organization = "https://github.com/power-llama"
+  project = "https://github.com/power-llama/power-llama"
+  site = "https://github.com/power-llama/power-llama.github.io"
+
+[languages.en]
+  label = "English"
+  locale = "en"
+  weight = 1
+  contentDir = "content/en"
+  [languages.en.params]
+    description = "The music player you missed. Power Llama plays your files and Internet radios, wears classic skins, and runs on Linux, Windows and macOS."
+
+[languages.fr]
+  label = "Français"
+  locale = "fr"
+  weight = 2
+  contentDir = "content/fr"
+  [languages.fr.params]
+    description = "Le lecteur de musique qui vous a manqué. Power Llama lit vos fichiers et les radios sur Internet, porte les thèmes classiques, et fonctionne sous Linux, Windows et macOS."
+
+[languages.de]
+  label = "Deutsch"
+  locale = "de"
+  weight = 3
+  contentDir = "content/de"
+  [languages.de.params]
+    description = "Der Musikplayer, den Sie vermisst haben. Power Llama spielt Ihre Dateien und Internetradios, trägt klassische Skins und läuft unter Linux, Windows und macOS."
+
+[languages.es]
+  label = "Español"
+  locale = "es"
+  weight = 4
+  contentDir = "content/es"
+  [languages.es.params]
+    description = "El reproductor de música que echaba de menos. Power Llama reproduce sus archivos y radios de Internet, viste los temas clásicos y funciona en Linux, Windows y macOS."
+
+[languages.ja]
+  label = "日本語"
+  locale = "ja"
+  weight = 5
+  contentDir = "content/ja"
+  [languages.ja.params]
+    description = "あなたが恋しかった音楽プレーヤー。Power Llama はファイルとインターネットラジオを再生し、クラシックスキンに対応。Linux、Windows、macOS で動作します。"
+
+[languages.zh-Hans]
+  label = "简体中文"
+  locale = "zh-Hans"
+  weight = 6
+  contentDir = "content/zh-Hans"
+  [languages.zh-Hans.params]
+    description = "您怀念的音乐播放器。Power Llama 可播放您的文件和网络电台，支持经典皮肤，可在 Linux、Windows 和 macOS 上运行。"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.goldmark.parser.attribute]
+  block = true
+
+[markup.highlight]
+  noClasses = false  # Colors in the style sheet of the theme.

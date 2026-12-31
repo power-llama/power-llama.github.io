@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- /* Texts: front matter of content/<lang>/_index.md. */ -}}
+{{ $p := .Params }}
+<section class="hero wrap">
+  <div class="hero-text">
+    <h1>{{ $p.tagline }}</h1>
+    <p class="lead">{{ $p.lead | .RenderString }}</p>
+    <p class="actions">
+      <a class="button primary large" href="{{ (site.GetPage "/download").RelPermalink }}">{{ T "download" }}</a>
+      <a class="button large" href="{{ (site.GetPage "/manual").RelPermalink }}">{{ T "read_manual" }}</a>
+    </p>
+    <p class="quiet">{{ T "version" (dict "Version" hugo.Data.release.version) }} · {{ $p.note }}</p>
+    <div class="spectrum" aria-hidden="true">{{ range seq 19 }}<i></i>{{ end }}</div>
+  </div>
+  {{ partial "shot.html" (dict "name" "player" "caption" $p.shot "first" true "bare" true "class" "only-default") }}
+  {{ partial "shot.html" (dict "name" "llamelody" "caption" $p.shot "bare" true "class" "only-llamelody") }}
+</section>
+
+<div class="wrap columns">
+  {{ range $p.reasons }}
+  {{ partial "window.html" (dict "title" .title "text" ($.RenderString (dict "display" "block") .text)) }}
+  {{ end }}
+</div>
+
+{{ with $p.mascot }}
+<section class="wrap mascot">
+  <img src="{{ "images/llamelody.jpg" | relURL }}" alt="{{ .alt }}" width="1280" height="720" loading="lazy">
+  <div>
+    <h2>{{ .title }}</h2>
+    {{ $.RenderString (dict "display" "block") .text }}
+    <p class="actions"><button class="button primary skin-toggle" type="button" data-on="{{ .on }}" data-off="{{ .off }}">{{ .on }}</button></p>
+  </div>
+</section>
+{{ end }}
+{{ end }}

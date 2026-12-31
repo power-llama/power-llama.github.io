@@ -1,0 +1,279 @@
+# The pictures of the site, for tools/shots.py. They are taken again as they are described here, in any language.
+#
+# [settings]     of the program (config.toml), for all of them
+# [[track]]      the files that play: everything in them is made up
+# [shot.NAME]    a picture, shown in a page with ![Caption](NAME)
+#   settings     changed for this one
+#   files        of the folder of the music, instead of all the tracks
+#   plugins      installed before
+#   bookmarks    [name, address]
+#   steps        what to do, see Session.step in tools/shots.py. Positions are in points, on a screen of 1280 x 1000
+#   crop         [x, y, width, height] in points, or "dialog", the default: the last window that opened
+#   width        in points, to make it smaller
+#   wait         in seconds, before the picture
+#   photo        true: keeps all the colors
+#
+# The main window is at 40, 40, the equalizer at 40, 156 and the playlist at 40, 272: all are 275 points wide.
+
+[settings]
+volume = 0.72
+auto_update = false
+auto_update_translations = false
+auto_update_plugins = false
+title_scroll = "off"
+position = [40.0, 40.0]
+
+[settings.equalizer]
+position = [40.0, 156.0]
+bands = [5.5, 4.0, 1.5, -1.5, -3.0, -1.0, 2.0, 4.0, 5.0, 5.5]
+
+[settings.playlist]
+position = [40.0, 272.0]
+
+[[track]]
+artist = "Pack Animals"
+title = "Altiplano Sunrise"
+album = "High Pastures"
+date = "1998"
+genre = "Electronic"
+track = "1"
+seconds = 214
+
+[[track]]
+artist = "Pack Animals"
+title = "Wool Machine"
+album = "High Pastures"
+date = "1998"
+genre = "Electronic"
+track = "2"
+seconds = 187
+
+[[track]]
+artist = "The Vicuña Trio"
+title = "Three Hooves in the Dust"
+album = "Live in the Valley"
+date = "2001"
+genre = "Jazz"
+track = "4"
+seconds = 262
+
+[[track]]
+artist = "Élodie Alpaga"
+title = "Été indien"
+album = "Cartes postales"
+date = "2003"
+genre = "Pop"
+track = "7"
+seconds = 201
+
+[[track]]
+artist = "Spit Take"
+title = "Do Not Stand Behind Me"
+album = "Bad Manners"
+date = "1996"
+genre = "Rock"
+track = "2"
+seconds = 158
+
+[[track]]
+artist = "Guanaco Sound System"
+title = "Dub at 4000 Metres"
+album = "Thin Air"
+date = "2005"
+genre = "Dub"
+track = "1"
+seconds = 334
+
+[[track]]
+artist = "Cordillera"
+title = "Night Bus to Cusco"
+album = "Timetables"
+date = "2008"
+genre = "Ambient"
+track = "9"
+seconds = 405
+
+# --- The windows of the skins ---
+
+[shot.player]
+steps = ["click 177 47", "wait 4"]
+crop = [40, 40, 275, 464]
+
+[shot.llamelody]
+settings = { skin = "/home/demo/.local/share/power-llama/skins/llamelody.wsz" }
+steps = ["click 177 47", "wait 4"]
+crop = [40, 40, 275, 464]
+
+[shot.llamelody-98]
+settings = { skin = "/home/demo/.local/share/power-llama/skins/llamelody-98.wsz" }
+steps = ["click 177 47", "wait 4"]
+crop = [40, 40, 275, 464]
+
+[shot.main-window]
+steps = ["click 177 47", "wait 5"]
+crop = [40, 40, 275, 116]
+
+[shot.equalizer]
+steps = ["click 177 163"]
+crop = [40, 156, 275, 116]
+
+[shot.playlist]  # Two files are in the queue.
+steps = ["click 140 326", "key q", "click 140 365", "key q"]
+crop = [40, 272, 275, 232]
+
+[shot.playlist-buttons]  # MISC
+steps = ["click 177 279", "click 152 482", "wait 0.3"]
+crop = [40, 420, 275, 84]
+
+[shot.windowshade]
+steps = ["click 177 47", "wait 4"]
+crop = [40, 40, 275, 42]
+[shot.windowshade.settings]
+main_shade = true
+equalizer = { shade = true, position = [40.0, 54.0] }
+playlist = { shade = true, position = [40.0, 68.0] }
+
+# --- Menus ---
+
+[shot.menu]
+steps = ["click 51 47", "wait 0.5"]
+
+[shot.visualizer-menu]
+steps = ["right 102 90", "wait 0.5"]
+
+[shot.presets-menu]
+steps = ["click 279 179", "wait 0.5"]
+
+# --- Our windows ---
+
+[shot.skin-browser]
+steps = ["click 177 47", "key alt+s", "wait 0.5", "focus"]
+
+[shot.jump-to-file]
+steps = ["click 177 47", "key j", "wait 0.5", "focus", "type al"]
+
+[shot.address]
+steps = ["click 177 47", "key ctrl+l", "wait 0.5", "focus", "type https://example.com/radio.mp3"]
+
+[shot.file-info]
+steps = ["click 177 47", "key alt+3", "wait 0.7", "focus"]
+
+[shot.bookmarks]
+steps = ["click 177 47", "key ctrl+alt+i", "wait 0.5", "focus"]
+bookmarks = [
+    ["Radio Altiplano", "https://example.com/altiplano.mp3"],
+    ["Pack Animals - Wool Machine", "/home/demo/Music/Pack Animals - Wool Machine.mp3"],
+    ["The Vicuña Trio - Three Hooves in the Dust", "/home/demo/Music/The Vicuña Trio - Three Hooves in the Dust.mp3"],
+]
+
+[shot.about]
+steps = ["click 177 47", "click 299 138", "wait 0.7", "focus"]
+photo = true
+
+# --- Preferences: the pages are 17 points apart in the tree, the first one at 40 ---
+
+[shot.preferences]
+settings = { auto_update = true, auto_update_translations = true }
+steps = ["click 177 47", "key ctrl+p", "wait 1.5", "focus"]
+
+[shot.preferences-taskbar]
+steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 57"]
+
+[shot.preferences-shortcuts]
+settings = { shortcuts = { on = true } }
+steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 74"]
+
+[shot.preferences-playback]
+settings = { crossfade = 4 }
+steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 91"]
+
+[shot.preferences-replay-gain]
+settings = { replay_gain = { mode = "album" } }
+steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 125"]
+
+[shot.preferences-visualizer]
+steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 193"]
+
+# --- Plugins ---
+
+[shot.preferences-plugins]
+settings = { auto_update_plugins = true }
+plugins = ["modules", "visualizations"]
+steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 210", "wait 1.5"]
+
+[shot.preferences-effects]
+plugins = ["sound-effects"]
+steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 159", "wait 0.5", "in 200 137"]
+
+[shot.preferences-midi]
+plugins = ["midi"]
+steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 159"]
+
+[shot.plugin-needed]
+files = ["Pan Flute Steps.xm"]
+steps = ["wait 1", "focus"]
+
+[shot.module-info]
+files = ["Pan Flute Steps.xm"]
+plugins = ["modules"]
+steps = ["click 177 47", "key alt+3", "wait 0.7", "focus"]
+
+[shot.radios]
+plugins = ["radios"]
+steps = ["click 177 47", "key ctrl+r", "wait 5", "focus"]
+
+[shot.effect-tunnel]
+driver = "softpipe"
+plugins = ["visualizations"]
+settings = { visuals = { auto = false, size = [260.0, 170.0], scene = "tunnel" } }
+steps = ["click 177 47", "key ctrl+shift+k", "wait 2", "focus", "wait 7"]
+photo = true
+
+[shot.effect-kaleidoscope]
+driver = "softpipe"
+plugins = ["visualizations"]
+settings = { visuals = { auto = false, size = [260.0, 170.0], scene = "kaleidoscope" } }
+steps = ["click 177 47", "key ctrl+shift+k", "wait 2", "focus", "wait 7"]
+photo = true
+
+[shot.effect-plasma]
+driver = "softpipe"
+plugins = ["visualizations"]
+settings = { visuals = { auto = false, size = [260.0, 170.0], scene = "plasma" } }
+steps = ["click 177 47", "key ctrl+shift+k", "wait 2", "focus", "wait 7"]
+photo = true
+
+[shot.effect-spiral]
+driver = "softpipe"
+plugins = ["visualizations"]
+settings = { visuals = { auto = false, size = [260.0, 170.0], scene = "spiral" } }
+steps = ["click 177 47", "key ctrl+shift+k", "wait 2", "focus", "wait 7"]
+photo = true
+
+[shot.effect-flames]
+driver = "softpipe"
+plugins = ["visualizations"]
+settings = { visuals = { auto = false, size = [260.0, 170.0], scene = "flames" } }
+steps = ["click 177 47", "key ctrl+shift+k", "wait 2", "focus", "wait 7"]
+photo = true
+
+[shot.effect-stars]
+driver = "softpipe"
+plugins = ["visualizations"]
+settings = { visuals = { auto = false, size = [260.0, 170.0], scene = "stars" } }
+steps = ["click 177 47", "key ctrl+shift+k", "wait 2", "focus", "wait 7"]
+photo = true
+
+[shot.effect-ripples]
+driver = "softpipe"
+plugins = ["visualizations"]
+settings = { visuals = { auto = false, size = [260.0, 170.0], scene = "ripples" } }
+steps = ["click 177 47", "key ctrl+shift+k", "wait 2", "focus", "wait 7"]
+photo = true
+
+[shot.effect-sun]
+driver = "softpipe"
+plugins = ["visualizations"]
+settings = { visuals = { auto = false, size = [260.0, 170.0], scene = "sun" } }
+steps = ["click 177 47", "key ctrl+shift+k", "wait 2", "focus", "wait 7"]
+photo = true

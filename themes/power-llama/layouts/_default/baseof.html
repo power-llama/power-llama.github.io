@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" data-skin="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }} · {{ .Params.tagline }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  {{ $description := .Description | default site.Params.description -}}
+  <meta name="description" content="{{ $description }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:image" content="{{ "images/llamelody.jpg" | absURL }}">
+  <link rel="icon" type="image/png" href="{{ "images/favicon.png" | relURL }}">
+  {{ if .Translations }}{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+  {{ if eq .Language.Locale "en" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+  {{ end }}{{ end }}{{ end -}}
+  {{ $style := resources.Get "css/style.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+  {{ $script := resources.Get "js/skin.js" | minify | fingerprint -}}
+  {{- /* Not deferred: the skin that was chosen must be there before the page is drawn. */ -}}
+  <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">{{ T "skip" }}</a>
+  {{ partial "header.html" . }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

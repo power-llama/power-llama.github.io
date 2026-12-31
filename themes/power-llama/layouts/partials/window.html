@@ -1,0 +1,6 @@
+{{- /* A window of the skins: dict "title" "text", and "level" of the title (2), "id", "class". */ -}}
+{{- $tag := printf "h%d" (.level | default 2) -}}
+<section class="window {{ .class }}"{{ with .id }} id="{{ . }}"{{ end }}>
+  <div class="titlebar">{{ printf "<%s>%s</%s>" $tag .title $tag | safeHTML }}</div>
+  <div class="screen">{{ .text }}</div>
+</section>

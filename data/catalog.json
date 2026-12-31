@@ -1,0 +1,365 @@
+{
+  "plugins": [
+    {
+      "id": "midi",
+      "kind": "formats",
+      "name": "MIDI",
+      "description": "Plays notes with the instruments of a sound bank: that of the system, or a .sf2 file chosen in the preferences.",
+      "version": "1.0.0",
+      "interface": 2,
+      "license": "MIT",
+      "formats": [
+        {
+          "name": "MIDI",
+          "extensions": [
+            "mid",
+            "midi",
+            "kar"
+          ],
+          "types": [
+            "audio/midi"
+          ],
+          "signatures": [
+            {
+              "at": 0,
+              "bytes": "4d546864"
+            }
+          ]
+        },
+        {
+          "name": "RIFF MIDI",
+          "extensions": [
+            "rmi"
+          ],
+          "types": [],
+          "signatures": [
+            {
+              "at": 8,
+              "bytes": "524d4944"
+            }
+          ]
+        }
+      ],
+      "translations": {
+        "fr": {
+          "name": "MIDI",
+          "description": "Joue des notes avec les instruments d'une banque de sons : celle du système, ou un fichier .sf2 choisi dans les préférences."
+        }
+      },
+      "size": 166459,
+      "sha256": "93d5dd471f1df6df8ca84deaad0c0d506429240a9d007a52364bf7eda32e991d"
+    },
+    {
+      "id": "modules",
+      "kind": "formats",
+      "name": "Tracker modules",
+      "description": "Plays the music of trackers: sounds, and the notes that play them. The file info shows the names of the sounds, where many authors wrote messages.",
+      "version": "1.0.0",
+      "interface": 2,
+      "license": "MIT",
+      "formats": [
+        {
+          "name": "MOD",
+          "extensions": [
+            "mod"
+          ],
+          "types": [
+            "audio/x-mod"
+          ],
+          "signatures": []
+        },
+        {
+          "name": "Scream Tracker 3",
+          "extensions": [
+            "s3m"
+          ],
+          "types": [
+            "audio/x-s3m"
+          ],
+          "signatures": [
+            {
+              "at": 44,
+              "bytes": "5343524d"
+            }
+          ]
+        },
+        {
+          "name": "FastTracker 2",
+          "extensions": [
+            "xm"
+          ],
+          "types": [
+            "audio/x-xm"
+          ],
+          "signatures": [
+            {
+              "at": 0,
+              "bytes": "457874656e646564204d6f64756c653a20"
+            }
+          ]
+        },
+        {
+          "name": "Impulse Tracker",
+          "extensions": [
+            "it"
+          ],
+          "types": [
+            "audio/x-it"
+          ],
+          "signatures": [
+            {
+              "at": 0,
+              "bytes": "494d504d"
+            }
+          ]
+        }
+      ],
+      "translations": {
+        "fr": {
+          "name": "Modules de trackers",
+          "description": "Joue la musique des trackers : des sons, et les notes qui les jouent. Les infos du fichier montrent les noms des sons, où beaucoup d'auteurs ont écrit des messages."
+        }
+      },
+      "size": 301034,
+      "sha256": "7b945a1d498d75d35b25fbd694e26bc45930b1fd15ca093f52a27ec0e0d107b4"
+    },
+    {
+      "id": "radios",
+      "kind": "sources",
+      "name": "Radios",
+      "description": "Finds Internet radios by name, genre and country, the most popular ones first. The directory receives what is searched, and which radio plays from this window.",
+      "version": "1.0.0",
+      "interface": 3,
+      "license": "MIT",
+      "offers": [
+        "Radio Browser"
+      ],
+      "servers": [
+        "*.api.radio-browser.info"
+      ],
+      "translations": {
+        "fr": {
+          "name": "Radios",
+          "description": "Trouve des radios sur Internet par nom, genre et pays, les plus écoutées d'abord. L'annuaire reçoit ce qui est cherché, et quelle radio est lancée depuis cette fenêtre.",
+          "offers": [
+            "Radio Browser"
+          ]
+        },
+        "de": {
+          "name": "Radiosender",
+          "description": "Findet Internetradios nach Name, Genre und Land, die beliebtesten zuerst. Das Verzeichnis erhält, wonach gesucht wird und welches Radio aus diesem Fenster gespielt wird.",
+          "offers": [
+            "Radio Browser"
+          ]
+        },
+        "es": {
+          "name": "Radios",
+          "description": "Encuentra radios de Internet por nombre, género y país, primero las más populares. El directorio recibe lo que se busca y qué radio se reproduce desde esta ventana.",
+          "offers": [
+            "Radio Browser"
+          ]
+        },
+        "ja": {
+          "name": "ラジオ",
+          "description": "名前、ジャンル、国からインターネットラジオを人気順に探します。検索した内容と、このウィンドウから再生したラジオがディレクトリに送られます。",
+          "offers": [
+            "Radio Browser"
+          ]
+        },
+        "zh-Hans": {
+          "name": "电台",
+          "description": "按名称、流派和国家查找网络电台，最受欢迎的排在最前。目录会收到搜索的内容，以及从此窗口播放的电台。",
+          "offers": [
+            "Radio Browser"
+          ]
+        }
+      },
+      "size": 238124,
+      "sha256": "6be6456c402ce047dcfbe32e91f76dddd31e116b0d5682ebf6337ebd881586d9"
+    },
+    {
+      "id": "sound-effects",
+      "kind": "effects",
+      "name": "Sound effects",
+      "description": "Changes the sound of all that plays: a reverb, for the echoes of a room, and a compressor, to hear what is quiet without being deafened by the rest.",
+      "version": "1.0.0",
+      "interface": 4,
+      "license": "MIT",
+      "offers": [
+        "Reverb",
+        "Compressor"
+      ],
+      "translations": {
+        "fr": {
+          "name": "Effets sonores",
+          "description": "Change le son de tout ce qui est lu : une réverbération, pour l'écho d'une salle, et un compresseur, pour entendre ce qui est faible sans être assourdi par le reste.",
+          "offers": [
+            "Réverbération",
+            "Compresseur"
+          ]
+        },
+        "de": {
+          "name": "Klangeffekte",
+          "description": "Verändert den Klang von allem, was läuft: ein Hall für das Echo eines Raums und ein Kompressor, um Leises zu hören, ohne dass der Rest zu laut wird.",
+          "offers": [
+            "Hall",
+            "Kompressor"
+          ]
+        },
+        "es": {
+          "name": "Efectos de sonido",
+          "description": "Cambia el sonido de todo lo que se reproduce: una reverberación, para el eco de una sala, y un compresor, para oír lo que suena bajo sin que el resto ensordezca.",
+          "offers": [
+            "Reverberación",
+            "Compresor"
+          ]
+        },
+        "ja": {
+          "name": "サウンドエフェクト",
+          "description": "再生するすべての音を変化させます。部屋の響きを加えるリバーブと、大きな音を抑えて小さな音を聞きやすくするコンプレッサーです。",
+          "offers": [
+            "リバーブ",
+            "コンプレッサー"
+          ]
+        },
+        "zh-Hans": {
+          "name": "音效",
+          "description": "改变所有播放内容的声音：混响带来房间的回声，压缩器让您听清较轻的声音，而不会被其余部分震到。",
+          "offers": [
+            "混响",
+            "压缩器"
+          ]
+        }
+      },
+      "size": 34367,
+      "sha256": "146a8019c1447dbefbe28928a4e1177aef2eb27371827727785383ef5f6bc7ba"
+    },
+    {
+      "id": "speex",
+      "kind": "formats",
+      "name": "Speex",
+      "description": "Plays a format made for voices, that Opus replaced: old recordings and radios.",
+      "version": "1.0.0",
+      "interface": 2,
+      "license": "MIT",
+      "formats": [
+        {
+          "name": "Speex",
+          "extensions": [
+            "spx"
+          ],
+          "types": [
+            "audio/x-speex+ogg"
+          ],
+          "signatures": [
+            {
+              "at": 28,
+              "bytes": "5370656578202020"
+            }
+          ]
+        }
+      ],
+      "translations": {
+        "fr": {
+          "name": "Speex",
+          "description": "Joue un format fait pour la voix, qu'Opus a remplacé : d'anciens enregistrements et des radios."
+        }
+      },
+      "size": 177250,
+      "sha256": "69956c948080f08f0b2dfb0ccd24c8db1ada8a0dad49d0fe9cb6c7ef03d72b41"
+    },
+    {
+      "id": "visualizations",
+      "kind": "visualizations",
+      "name": "Visualizations",
+      "description": "Eight effects that follow the music, in a window or in full screen.",
+      "version": "1.0.1",
+      "interface": 1,
+      "license": "MIT",
+      "offers": [
+        "Tunnel",
+        "Kaleidoscope",
+        "Plasma",
+        "Spiral",
+        "Flames",
+        "Stars",
+        "Ripples",
+        "Sun"
+      ],
+      "translations": {
+        "fr": {
+          "name": "Visualisations",
+          "description": "Huit effets qui suivent la musique, dans une fenêtre ou en plein écran.",
+          "offers": [
+            "Tunnel",
+            "Kaléidoscope",
+            "Plasma",
+            "Spirale",
+            "Flammes",
+            "Étoiles",
+            "Ondes",
+            "Soleil"
+          ]
+        },
+        "de": {
+          "name": "Visualisierungen",
+          "description": "Acht Effekte, die der Musik folgen, in einem Fenster oder im Vollbild.",
+          "offers": [
+            "Tunnel",
+            "Kaleidoskop",
+            "Plasma",
+            "Spirale",
+            "Flammen",
+            "Sterne",
+            "Wellen",
+            "Sonne"
+          ]
+        },
+        "es": {
+          "name": "Visualizaciones",
+          "description": "Ocho efectos que siguen la música, en una ventana o a pantalla completa.",
+          "offers": [
+            "Túnel",
+            "Caleidoscopio",
+            "Plasma",
+            "Espiral",
+            "Llamas",
+            "Estrellas",
+            "Ondas",
+            "Sol"
+          ]
+        },
+        "ja": {
+          "name": "ビジュアライゼーション",
+          "description": "音楽に合わせて動く 8 つのエフェクト。ウィンドウまたは全画面で表示します。",
+          "offers": [
+            "トンネル",
+            "万華鏡",
+            "プラズマ",
+            "らせん",
+            "炎",
+            "星",
+            "波紋",
+            "太陽"
+          ]
+        },
+        "zh-Hans": {
+          "name": "可视化",
+          "description": "八种随音乐变化的效果，可在窗口中或全屏显示。",
+          "offers": [
+            "隧道",
+            "万花筒",
+            "等离子",
+            "螺旋",
+            "火焰",
+            "星星",
+            "涟漪",
+            "太阳"
+          ]
+        }
+      },
+      "size": 15263,
+      "sha256": "1131cacae139ead4c22e702fbf2e75b757b6deaad8a6cf55a3aa369e23b36f9a"
+    }
+  ]
+}

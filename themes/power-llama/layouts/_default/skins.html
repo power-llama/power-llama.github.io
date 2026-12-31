@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="wrap page-head"><h1>{{ .Title }}</h1>{{ .Content }}</div>
+<div class="wrap skins">
+{{ range .Params.skins }}
+  <article class="window" id="{{ .id }}">
+    <div class="titlebar"><h2>{{ .name }}</h2></div>
+    {{ partial "shot.html" (dict "name" .shot "caption" .name "bare" true) }}
+    <div class="screen">
+      {{ $.RenderString (dict "display" "block") .text }}
+      {{ if .file }}{{ partial "install.html" (dict "name" .name "address" (printf "%s/skins/raw/refs/heads/main/%s" site.Params.organization .file)) }}{{ else }}<p class="quiet">{{ T "included" }}</p>{{ end }}
+    </div>
+  </article>
+{{ end }}
+</div>
+{{ with .Params.after }}<div class="wrap page-head">{{ $.RenderString (dict "display" "block") . }}</div>{{ end }}
+{{ end }}

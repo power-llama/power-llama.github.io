@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <img class="portrait only-llamelody" src="{{ "images/portrait.png" | relURL }}" alt="" width="78" height="87">
+    {{- /* An issue of this site, with the page and its language already there. */ -}}
+    {{ if ne .Kind "404" }}
+    {{ $title := printf "Text (%s): %s" site.Language.Locale (.Title | default site.Title) }}
+    {{ $body := printf "%s\n\n> \n\n---\nPage: %s\nLanguage: %s (%s)" (T "report_question") .Permalink site.Language.Label site.Language.Locale }}
+    <p><a class="button" href="{{ site.Params.site }}/issues/new?{{ querify "title" $title "body" $body | safeURL }}">{{ T "report_text" }}</a></p>
+    {{ end }}
+    <p><a href="{{ site.Params.project }}">{{ T "source" }}</a> · <a href="{{ site.Params.project }}/releases">{{ T "releases" }}</a> · <a href="{{ site.Params.project }}/issues">{{ T "issues" }}</a> · <a href="{{ site.Params.organization }}/i18n">{{ T "translate" }}</a></p>
+    <p class="quiet">{{ T "legal" }}</p>
+  </div>
+</footer>

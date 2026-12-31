@@ -1,0 +1,7 @@
+{{- /* A picture of the program, in the language of the page, or in English: dict "name" "caption", and "class",
+     "first" = seen at once, "bare" = without a caption. Taken at twice the size at which it is shown. */ -}}
+{{- $image := resources.Get (printf "shots/%s/%s.png" site.Language.Locale .name) | default (resources.Get (printf "shots/en/%s.png" .name)) -}}
+{{- if not $image }}{{ errorf "no picture %s: add it to shots/shots.toml, and run tools/shots.py take %s" .name .name }}{{ else -}}
+{{- $w := div $image.Width 2 }}{{ $h := div $image.Height 2 -}}
+<figure class="shot {{ .class }}"><img src="{{ $image.RelPermalink }}" width="{{ $w }}" height="{{ $h }}" alt="{{ .caption | plainify }}"{{ if not .first }} loading="lazy"{{ end }}>{{ if not .bare }}<figcaption>{{ .caption }}</figcaption>{{ end }}</figure>
+{{- end -}}

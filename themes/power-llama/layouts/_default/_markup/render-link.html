@@ -1,0 +1,11 @@
+{{- /* A page of the site is given by its file ("/manual/plugins", with "#section"): it must exist. */ -}}
+{{- $address := .Destination -}}
+{{- if strings.HasPrefix $address "/" -}}
+{{- $parts := split $address "#" -}}
+{{- with site.GetPage (index $parts 0) -}}
+{{- $address = .RelPermalink -}}
+{{- with index $parts 1 }}{{ $address = printf "%s#%s" $address . }}{{ end -}}
+{{- else }}{{ errorf "%s: no page %s" $.Page.Path $address }}{{ end -}}
+{{- end -}}
+<a href="{{ $address | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

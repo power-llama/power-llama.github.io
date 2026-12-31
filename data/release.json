@@ -1,0 +1,12 @@
+{
+  "version": "0.9.2",
+  "date": "2026-12-31T17:19:16Z",
+  "files": {
+    "power-llama-0.9.2-linux-aarch64.AppImage": 16062984,
+    "power-llama-0.9.2-linux-x86_64.AppImage": 17664504,
+    "power-llama-0.9.2-macos-aarch64.zip": 12334945,
+    "power-llama-0.9.2-macos-x86_64.zip": 14153602,
+    "power-llama-0.9.2-windows-x86_64-licenses.zip": 187684,
+    "power-llama-0.9.2-windows-x86_64.exe": 35070464
+  }
+}

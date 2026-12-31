@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="wrap manual">
+  <nav class="contents" aria-label="{{ .Parent.Title }}">
+    <a class="contents-title" href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+    <ul>
+      {{ $page := . }}
+      {{ range .Parent.RegularPages.ByWeight }}
+      <li><a href="{{ .RelPermalink }}"{{ if eq . $page }} class="active" aria-current="page"{{ end }}>{{ .Title }}</a>{{ if eq . $page }}{{ .TableOfContents }}{{ end }}</li>
+      {{ end }}
+    </ul>
+  </nav>
+  <div>
+    {{ partial "window.html" (dict "title" .Title "level" 1 "text" .Content "class" "prose") }}
+    <nav class="steps">
+      {{ $pages := .Parent.RegularPages.ByWeight }}
+      {{ with $pages.Next . }}<a rel="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+      {{ with $pages.Prev . }}<a class="next" rel="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+    </nav>
+  </div>
+</div>
+{{ end }}

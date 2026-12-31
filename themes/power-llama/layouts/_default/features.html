@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="wrap page-head"><h1>{{ .Title }}</h1><p class="lead">{{ .Params.lead }}</p></div>
+{{ range .Params.features }}
+<section class="wrap feature">
+  <div>
+    <h2>{{ .title }}</h2>
+    {{ $.RenderString (dict "display" "block") .text }}
+    {{ with .manual }}<p><a href="{{ (site.GetPage (printf "/manual/%s" .)).RelPermalink }}">{{ T "in_manual" }}</a></p>{{ end }}
+  </div>
+  {{ partial "shot.html" (dict "name" .shot "caption" .caption) }}
+</section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,6 @@
+{{- /* The two links of something that the program installs: its address, and what it is called. The first one is
+     that of power-llama/power-llama#187. A download stays beside it: nothing happens without Power Llama. */ -}}
+<p class="actions">
+  <a class="button primary" href="{{ printf "power-llama://install?%s" (querify "url" .address) | safeURL }}" aria-label="{{ T "install" }} {{ .name }}">{{ T "install" }}</a>
+  <a class="button" href="{{ .address }}" aria-label="{{ T "download_file" }} {{ .name }}">{{ T "download_file" }}</a>
+</p>

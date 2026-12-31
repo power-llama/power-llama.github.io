@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{- /* The files are those of the last release: data/release.json, written by tools/update.py. */ -}}
+{{ $release := hugo.Data.release }}
+<div class="wrap page-head"><h1>{{ .Title }}</h1><p class="lead">{{ T "version" (dict "Version" $release.version) }} · {{ time.Format ":date_long" $release.date }} · <a href="{{ site.Params.project }}/releases/tag/v{{ $release.version }}">{{ T "whats_new" }}</a></p></div>
+<div class="wrap systems">
+{{ range .Params.systems }}
+  <section class="window system" id="{{ .id }}">
+    <div class="titlebar"><h2>{{ .name }}</h2></div>
+    <div class="screen">
+      {{ range $i, $file := .files }}
+      {{ $name := printf "power-llama-%s-%s" $release.version .file }}
+      {{ $asset := index $release.files $name }}
+      {{ if not $asset }}{{ errorf "%s is not in the release %s" $name $release.version }}{{ end }}
+      <a class="{{ if $i }}other{{ else }}button primary large main-file{{ end }}" href="{{ site.Params.project }}/releases/download/v{{ $release.version }}/{{ $name }}">{{ .label }}{{ if not $i }}<small>{{ .kind }} · {{ T "megabytes" (dict "Size" (printf "%.0f" (div $asset 1000000.0))) }}</small>{{ end }}</a>
+      {{ end }}
+      <p class="quiet">{{ .needs }}</p>
+      <p><a class="over" href="#{{ .id }}-first">{{ T "first_start" }}</a></p>
+    </div>
+  </section>
+{{ end }}
+</div>
+<div class="wrap page">
+  {{ partial "window.html" (dict "title" (T "first_start") "text" .Content "class" "prose") }}
+</div>
+{{ end }}

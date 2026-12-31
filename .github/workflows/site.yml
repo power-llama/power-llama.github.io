@@ -1,0 +1,59 @@
+# Builds the site and publishes it on https://power-llama.github.io/. Run each night too, to follow the releases
+# and the plugins; "Run workflow" publishes at once.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+
+env:
+  HUGO: 0.172.3
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Hugo
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v$HUGO/hugo_${HUGO}_linux-amd64.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+      - name: Ask for the last release and the plugins
+        run: tools/update.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Check the pictures
+        run: tools/shots.py check
+      - name: Check the translations
+        run: tools/translations.py
+      - name: Build the site
+        run: hugo --panicOnWarning
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

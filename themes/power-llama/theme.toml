@@ -1,0 +1,4 @@
+name = "Power Llama"
+license = "MIT"
+description = "The site of Power Llama, in the colors of its default skin, or of Llamelody"
+min_version = "0.160.0"
