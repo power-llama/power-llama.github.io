@@ -1,6 +1,6 @@
 ---
 title: Power Llama
-tagline: あなたが恋しかった音楽プレーヤー。
+tagline: ずっと恋しかった、あの音楽プレーヤー。
 lead: Power Llama は、手元のファイルとインターネットラジオを再生するプレーヤーです。3 つの小さなウィンドウに、好きなクラシックスキンを着せられます。無料で、Linux、Windows、macOS で動きます。
 note: 無料、オープンソース、アカウント不要
 shot: Power Llama のメインウィンドウ、イコライザー、プレイリスト

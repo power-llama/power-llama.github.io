@@ -50,7 +50,7 @@ enableRobotsTXT = true
   weight = 5
   contentDir = "content/ja"
   [languages.ja.params]
-    description = "あなたが恋しかった音楽プレーヤー。Power Llama はファイルとインターネットラジオを再生し、クラシックスキンに対応。Linux、Windows、macOS で動作します。"
+    description = "ずっと恋しかった、あの音楽プレーヤー。Power Llama はファイルとインターネットラジオを再生し、クラシックスキンに対応。Linux、Windows、macOS で動作します。"
 
 [languages.zh-Hans]
   label = "简体中文"
