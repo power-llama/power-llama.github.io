@@ -19,6 +19,8 @@ Partagez votre travail dans [power-llama/i18n](https://github.com/power-llama/i1
 
 Au lancement, l'écran de démarrage cherche une nouvelle version, la vérifie, l'installe et la lance. **Mettre à jour le programme automatiquement** permet d'y renoncer, et **Rechercher des mises à jour...** en cherche une tout de suite.
 
+À partir de la version 1.0.0-beta1, **Recevoir aussi les versions de test (bêtas et versions candidates)** installe la prochaine version en avance, pour l'essayer. C'est désactivé par défaut. Un lecteur qui est déjà une version de test reçoit toujours les suivantes, jusqu'à la version finale. Quand il y en a une, elle est sur la [page de téléchargement](/download).
+
 Sous macOS, le lecteur ne se met à jour qu'une fois dans le dossier Applications. Sous Windows, il doit être dans un dossier où vous pouvez écrire.
 
 ## Ce qu'il demande à Internet {#internet}

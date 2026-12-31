@@ -19,6 +19,8 @@ Bitte teilen Sie Ihre Arbeit in [power-llama/i18n](https://github.com/power-llam
 
 Beim Start sucht der Begrüßungsbildschirm nach einer neuen Version, prüft sie, installiert sie und startet sie. **Programm automatisch aktualisieren** schaltet das aus, und **Nach Updates suchen...** sucht sofort.
 
+Ab Version 1.0.0-beta1 installiert **Auch Testversionen erhalten (Betas und Release Candidates)** die nächste Version früher, zum Ausprobieren. Das ist standardmäßig ausgeschaltet. Ein Player, der schon eine Testversion ist, erhält immer die nächsten, bis zur endgültigen Version. Wenn es eine gibt, finden Sie sie auf der [Download-Seite](/download).
+
 Unter macOS aktualisiert sich der Player erst, wenn er im Ordner „Programme“ liegt. Unter Windows muss er in einem Ordner liegen, in den Sie schreiben dürfen.
 
 ## Was er im Internet abfragt {#internet}

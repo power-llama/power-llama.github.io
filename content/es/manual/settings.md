@@ -19,6 +19,8 @@ Comparta su trabajo en [power-llama/i18n](https://github.com/power-llama/i18n), 
 
 Al iniciar, la pantalla de inicio busca una versión nueva, la comprueba, la instala y la abre. **Actualizar el programa automáticamente** permite desactivarlo, y **Buscar actualizaciones...** busca una ahora.
 
+A partir de la versión 1.0.0-beta1, **Recibir también las versiones de prueba (betas y versiones candidatas)** instala la próxima versión antes, para probarla. Está desactivado de forma predeterminada. Un reproductor que ya es una versión de prueba siempre recibe las siguientes, hasta la versión final. Cuando hay una, está en la [página de descarga](/download).
+
 En macOS, el reproductor solo se actualiza una vez que está en la carpeta Aplicaciones. En Windows, debe estar en una carpeta en la que usted pueda escribir.
 
 ## Lo que pide a Internet {#internet}

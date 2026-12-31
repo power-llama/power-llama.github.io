@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0-beta1",
+  "date": "2026-12-31T22:24:34Z",
+  "files": {
+    "power-llama-1.0.0-beta1-linux-aarch64.AppImage": 16202248,
+    "power-llama-1.0.0-beta1-linux-x86_64.AppImage": 17857016,
+    "power-llama-1.0.0-beta1-macos-aarch64.zip": 12532738,
+    "power-llama-1.0.0-beta1-macos-x86_64.zip": 14407015,
+    "power-llama-1.0.0-beta1-windows-x86_64-licenses.zip": 187727,
+    "power-llama-1.0.0-beta1-windows-x86_64.exe": 35882496
+  }
+}
