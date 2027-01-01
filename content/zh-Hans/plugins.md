@@ -4,6 +4,9 @@ layout: plugins
 menu_weight: 30
 description: Power Llama 的官方插件，点击一下即可安装。
 more:
+  # To remove once this version is out.
+  llamas:
+    text: "需要 1.0.0-beta1 之后的 Power Llama 版本：当前版本无法安装。"
   visualizations:
     manual: visualizations
     shots:
