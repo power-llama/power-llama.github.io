@@ -4,6 +4,9 @@ layout: plugins
 menu_weight: 30
 description: Los plugins oficiales de Power Llama, que se instalan con un clic.
 more:
+  # To remove once this version is out.
+  llamas:
+    text: "Necesita la versión de Power Llama que seguirá a la 1.0.0-beta1: las actuales no pueden instalarlo."
   visualizations:
     manual: visualizations
     shots:
