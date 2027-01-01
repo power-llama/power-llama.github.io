@@ -7,7 +7,14 @@ description: Fenster, Taskleiste, globale Tasten und Befehlszeile.
 
 Die drei Fenster rasten aneinander und an den Bildschirmrändern ein. Verschieben Sie das Hauptfenster, und die Fenster, die es berühren, folgen ihm. Verschieben Sie ein anderes, um es zu lösen.
 
-**Verbundene Fenster**, im Menü, macht aus den dreien ein einziges Fenster. Unter Wayland ist das der Standard, weil Programme ihre Fenster dort nicht platzieren können: Einzelne Fenster rasten dort weder ein, noch bewegen sie sich gemeinsam.
+**Fenster zusammenhalten**, im Menü, bewegt die drei Fenster gemeinsam: Keines löst sich aus Versehen. Die Seite **Anzeige** der Einstellungen bestimmt in der Liste neben diesem Kästchen, wie:
+
+- **Gestapelt**: untereinander, in einem einzigen Fenster. Sie vergessen, wo sie waren.
+- **Wie angeordnet**: Jedes bleibt, wo Sie es hingesetzt haben, zum Beispiel die Wiedergabeliste an der Seite. Verschieben Sie ein beliebiges, und die anderen folgen, auch wenn sie sich nicht berühren.
+
+Für Ihre eigene Anordnung wählen Sie **Wie angeordnet**, platzieren die Fenster und aktivieren dann **Fenster zusammenhalten**. Deaktivieren Sie es, um sie wieder einzeln zu verschieben.
+
+Unter Wayland können Programme ihre Fenster nicht platzieren: Dort sind sie von Anfang an zusammen, und nur gestapelt. Einzeln rasten sie dort weder ein, noch bewegen sie sich gemeinsam.
 
 `Alt+W`, `Alt+G` und `Alt+E` zeigen das Hauptfenster, den Equalizer und die Wiedergabeliste oder blenden sie aus.
 

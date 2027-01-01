@@ -7,7 +7,14 @@ description: Fenêtres, barre des tâches, touches globales et ligne de commande
 
 Les trois fenêtres s'aimantent entre elles, et aux bords de l'écran. Déplacez la principale, et celles qui la touchent suivent. Déplacez-en une autre pour la détacher.
 
-**Fenêtres attachées**, dans le menu, fait des trois une seule fenêtre. C'est le réglage par défaut sous Wayland, où les programmes ne peuvent pas placer leurs fenêtres : là, des fenêtres séparées ne s'aimantent pas et ne se déplacent pas ensemble.
+**Fenêtres solidaires**, dans le menu, déplace les trois fenêtres d'un bloc : aucune ne se détache par mégarde. La page **Affichage** des préférences choisit comment, dans la liste à côté de cette case :
+
+- **Empilé** : l'une sous l'autre, dans une seule fenêtre. Elles oublient où elles étaient.
+- **En l'état** : chacune reste où vous l'avez mise, par exemple la liste de lecture sur le côté. Déplacez n'importe laquelle, et les autres suivent, même celles qui ne se touchent pas.
+
+Pour avoir votre propre disposition, choisissez **En l'état**, placez les fenêtres, puis cochez **Fenêtres solidaires**. Décochez cette case pour les déplacer de nouveau une par une.
+
+Sous Wayland, les programmes ne peuvent pas placer leurs fenêtres : elles sont solidaires dès le départ, et seulement empilées. Séparées, elles ne s'y aimantent pas et ne se déplacent pas ensemble.
 
 `Alt+W`, `Alt+G` et `Alt+E` affichent ou masquent la fenêtre principale, l'égaliseur et la liste de lecture.
 

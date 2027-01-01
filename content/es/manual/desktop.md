@@ -7,7 +7,14 @@ description: Ventanas, barra de tareas, teclas globales y línea de comandos.
 
 Las tres ventanas se pegan entre sí y a los bordes de la pantalla. Mueva la principal, y las que la tocan la siguen. Mueva otra para separarla.
 
-**Ventanas unidas**, en el menú, hace de las tres una sola ventana. Es lo predeterminado en Wayland, donde los programas no pueden colocar sus ventanas: allí, las ventanas separadas ni se pegan ni se mueven juntas.
+**Mantener las ventanas juntas**, en el menú, mueve las tres ventanas a la vez: ninguna se separa por error. La página **Aspecto** de las preferencias elige cómo, en la lista junto a esta casilla:
+
+- **Apiladas**: una debajo de otra, en una sola ventana. Olvidan dónde estaban.
+- **Tal como están**: cada una se queda donde usted la puso, por ejemplo la lista de reproducción a un lado. Mueva cualquiera, y las demás la siguen, incluso las que no se tocan.
+
+Para tener su propia disposición, elija **Tal como están**, coloque las ventanas y luego marque **Mantener las ventanas juntas**. Desmárquela para volver a moverlas una por una.
+
+En Wayland, los programas no pueden colocar sus ventanas: están juntas desde el principio, y solo apiladas. Separadas, allí ni se pegan ni se mueven juntas.
 
 `Alt+W`, `Alt+G` y `Alt+E` muestran u ocultan la ventana principal, el ecualizador y la lista de reproducción.
 
