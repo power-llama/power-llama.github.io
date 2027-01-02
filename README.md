@@ -15,6 +15,7 @@ hugo server
 | `i18n/<lang>.toml` | the words of the layouts |
 | `data/` | the last release, the beta or release candidate that follows it, and the list of the plugins, written by `tools/update.py` |
 | `shots/shots.toml` | how each picture is taken: settings, steps, positions |
+| `shots/themes/` | themes of the modern view that only the manual shows. `{{< theme ocean >}}` writes the description of one in a page |
 | `assets/shots/<lang>/` | the pictures, written by `tools/shots.py` |
 | `themes/power-llama/` | the look, with two skins: that of the program, and Llamelody. The colors are at the top of `assets/css/style.css` |
 
@@ -29,7 +30,11 @@ The font and the pompoms are the pixels of the skins: `tools/art.py` draws them.
   know these links answer; a normal download stays beside it.
 
 A new official plugin appears by itself, as the page reads the catalog of the program. Its picture and its link to the
-manual are at the top of `plugins.md`. A new skin is a few lines at the top of `skins.md`.
+manual are at the top of `plugins.md`. A new skin is a few lines at the top of `skins.md`, under `skins`,
+and a new theme of the modern view under `themes`.
+
+The pages say by themselves that the modern view needs the test version, until the stable one is 1.0.0
+(`layouts/partials/needs-test.html`, to remove then).
 
 ## Pictures
 

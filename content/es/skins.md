@@ -2,7 +2,7 @@
 title: Temas
 layout: skins
 menu_weight: 40
-description: Los temas oficiales de Power Llama, que se instalan con un clic.
+description: Los temas oficiales de Power Llama, clásicos y modernos, que se instalan con un clic.
 skins:
   - id: default
     name: Power Llama
@@ -22,5 +22,26 @@ after: |
   ## Cualquier tema clásico
 
   Power Llama también carga los temas clásicos de Winamp (`.wsz`), de los que la gente hizo miles. Suelte uno sobre la ventana o ábralo desde el menú: el [manual](/manual/skins) explica cómo. Los temas modernos (`.wal`) no son compatibles.
+modern: |
+  Una sola ventana, cuyo tamaño se puede cambiar, con carátulas y sus propios temas, en archivos `.poncho`. Los temas clásicos solo visten la vista clásica.
+themes:
+  - id: dark
+    name: Oscuro
+    shot: modern
+    text: El primero que se ve. Los colores del tema clásico predeterminado, sin sus píxeles.
+  - id: light
+    name: Claro
+    shot: modern-light
+    file: modern/light/light.poncho
+    text: Para quienes prefieren textos oscuros sobre un fondo claro.
+  - id: modern-llamelody
+    name: Llamelody
+    shot: modern-llamelody
+    file: modern/llamelody/llamelody.poncho
+    text: Otra vez su poncho. Su banda es el control de la posición, su broche el botón principal, y sus flecos el borde de la ventana.
+make: |
+  ## Cree el suyo {#make}
+
+  Para un tema moderno basta una imagen, y un archivo de texto cambia todo lo demás. Los temas clásicos se dibujan píxel a píxel. El manual explica [las tres maneras](/manual/themes), con ejemplos.
 ---
 *Instalar* abre Power Llama, que se pone el tema al momento.

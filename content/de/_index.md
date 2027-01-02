@@ -4,6 +4,7 @@ tagline: Der Musikplayer, den Sie vermisst haben.
 lead: Power Llama spielt Ihre Dateien und Internetradios in drei kleinen Fenstern, die jeden klassischen Skin tragen. Es ist kostenlos und läuft unter Linux, Windows und macOS.
 note: kostenlos, Open Source, ohne Konto
 shot: Das Hauptfenster, der Equalizer und die Wiedergabeliste von Power Llama
+shot_modern: "Die moderne Ansicht von Power Llama: ein einziges Fenster mit Cover, Wiedergabeliste und Spektrum"
 reasons:
   - title: Ihre Musik
     text: |

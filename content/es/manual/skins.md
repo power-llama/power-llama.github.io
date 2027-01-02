@@ -28,10 +28,4 @@ Los temas se dibujaron para pantallas más pequeñas. `Ctrl+D` duplica su tamañ
 
 ## Crear uno {#make}
 
-Un tema es un archivo zip con mapas de bits, cuyo nombre termina en `.wsz`. Para partir de los del tema predeterminado, obtenga el [código fuente](https://github.com/power-llama/power-llama) y ejecute:
-
-```bash
-cargo run --example export_skin -- my-skin
-```
-
-Lo que le falta a un tema se toma del predeterminado.
+Un tema es un archivo zip con mapas de bits, cuyo nombre termina en `.wsz`. [Crear su propio tema](/manual/themes#classic) explica qué contiene cada uno y cómo empezar.

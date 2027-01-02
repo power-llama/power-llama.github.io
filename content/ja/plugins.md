@@ -4,9 +4,9 @@ layout: plugins
 menu_weight: 30
 description: クリックするだけでインストールできる、Power Llama の公式プラグイン。
 more:
-  # To remove once this version is out.
+  # To remove once 1.0.0 is out.
   llamas:
-    text: "1.0.0-beta1 の次のバージョンの Power Llama が必要です。現在のバージョンにはインストールできません。"
+    text: "Power Llama 1.0.0-beta2 以降が必要です。安定版にはまだインストールできません。"
   visualizations:
     manual: visualizations
     shots:

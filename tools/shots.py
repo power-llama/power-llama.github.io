@@ -212,6 +212,11 @@ class Session:
         (data / "skins").mkdir()
         for path in (BESIDE / "skins").glob("*/*.wsz"):
             shutil.copy(path, data / "skins")
+        # Those of the modern view: the official ones, those of the manual, and a picture, which is one too.
+        shutil.copytree(ROOT / "shots" / "themes", data / "themes")
+        for path in (BESIDE / "skins" / "modern").glob("*/*.poncho"):
+            shutil.copy(path, data / "themes")
+        shutil.copy(ROOT / "themes/power-llama/static/images/llamelody.jpg", data / "themes")
         if "bookmarks" in self.shot:
             lines = ["#EXTM3U"]
             for name, address in self.shot["bookmarks"]:
@@ -244,9 +249,11 @@ class Session:
             "dbus-run-session", "--", "sh", "-c", INSIDE, "sh", *files,
         ]
         self.processes.append(subprocess.Popen(command, env=env, **out))
+        modern = merged(self.settings, self.shot.get("settings", {})).get("modern", {})
+        size = tuple(int(side) for side in modern["size"]) if modern.get("on") else None
         for _ in range(150):
-            # The splash screen is larger.
-            if any(w[2] >= 275 and w[3] in (14, 116) for w in self.windows().values()):
+            # The splash screen is larger than the classic windows.
+            if any(w[2:] == size if size else w[2] >= 275 and w[3] in (14, 116) for w in self.windows().values()):
                 break
             time.sleep(0.2)
         else:
@@ -274,6 +281,8 @@ class Session:
         """The newest window that is not one of the player."""
         settings = merged(self.settings, self.shot.get("settings", {}))
         parts = [settings["position"], settings["equalizer"]["position"], settings["playlist"]["position"]]
+        if settings["modern"].get("on"):
+            parts = [settings["modern"]["position"]]
         parts = [tuple(int(side) for side in part) for part in parts]
         others = [(n, w) for n, w in self.windows().items() if w[:2] not in parts and w[2] > 20 and w[3] > 20]
         if not others:
