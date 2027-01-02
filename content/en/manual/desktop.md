@@ -7,7 +7,14 @@ description: Windows, taskbar, global keys, and command line.
 
 The three windows snap to one another, and to the edges of the screen. Move the main one, and those that touch it follow. Move another one to detach it.
 
-**Attached windows**, in the menu, makes a single window of the three. This is the default on Wayland, where programs cannot place their windows: there, windows on their own neither snap nor move together.
+**Keep windows together**, in the menu, moves the three windows as one: none is taken away by mistake. The page **Display** of the preferences chooses how, in the list beside this box:
+
+- **Stacked**: one under the other, in a single window. They forget where they were.
+- **As they are**: each one stays where you put it, such as the playlist on the side. Drag any of them, and the others follow, even those that do not touch.
+
+To have your own arrangement, choose **As they are**, place the windows, then check **Keep windows together**. Uncheck it to move them one by one again.
+
+On Wayland, programs cannot place their windows: they are together from the start, and only stacked. On their own, they neither snap nor move together there.
 
 `Alt+W`, `Alt+G` and `Alt+E` show or hide the main window, the equalizer and the playlist.
 
