@@ -4,6 +4,7 @@ tagline: Le lecteur de musique qui vous a manqué.
 lead: Power Llama lit vos fichiers et les radios sur Internet dans trois petites fenêtres, qui portent n'importe quel thème classique. Il est gratuit, et fonctionne sous Linux, Windows et macOS.
 note: gratuit, open source, sans compte
 shot: La fenêtre principale, l'égaliseur et la liste de lecture de Power Llama
+shot_modern: "La vue moderne de Power Llama : une seule fenêtre, avec la pochette, la liste de lecture et le spectre"
 reasons:
   - title: Votre musique
     text: |

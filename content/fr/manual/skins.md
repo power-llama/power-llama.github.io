@@ -28,10 +28,4 @@ Les thèmes ont été dessinés pour des écrans plus petits. `Ctrl+D` double le
 
 ## En créer un {#make}
 
-Un thème est un fichier zip avec des images bitmap, dont le nom finit par `.wsz`. Pour partir de celles du thème par défaut, prenez le [code source](https://github.com/power-llama/power-llama), puis :
-
-```bash
-cargo run --example export_skin -- my-skin
-```
-
-Ce qui manque à un thème vient de celui par défaut.
+Un thème est un fichier zip avec des images bitmap, dont le nom finit par `.wsz`. [Créer son propre thème](/manual/themes#classic) explique ce que contient chacune, et par où commencer.

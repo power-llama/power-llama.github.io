@@ -3,5 +3,5 @@
 {{- $image := resources.Get (printf "shots/%s/%s.png" site.Language.Locale .name) | default (resources.Get (printf "shots/en/%s.png" .name)) -}}
 {{- if not $image }}{{ errorf "no picture %s: add it to shots/shots.toml, and run tools/shots.py take %s" .name .name }}{{ else -}}
 {{- $w := div $image.Width 2 }}{{ $h := div $image.Height 2 -}}
-<figure class="shot {{ .class }}"><img src="{{ $image.RelPermalink }}" width="{{ $w }}" height="{{ $h }}" alt="{{ .caption | plainify }}"{{ if not .first }} loading="lazy"{{ end }}>{{ if not .bare }}<figcaption>{{ .caption }}</figcaption>{{ end }}</figure>
+<figure class="shot {{ .class }}{{ if hasPrefix .name "modern" }} round{{ end }}"><img src="{{ $image.RelPermalink }}" width="{{ $w }}" height="{{ $h }}" alt="{{ .caption | plainify }}"{{ if not .first }} loading="lazy"{{ end }}>{{ if not .bare }}<figcaption>{{ .caption }}</figcaption>{{ end }}</figure>
 {{- end -}}

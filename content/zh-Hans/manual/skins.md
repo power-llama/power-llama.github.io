@@ -28,10 +28,4 @@ Power Llama 可加载经典 Winamp 皮肤（`.wsz`）。不支持现代皮肤（
 
 ## 制作皮肤 {#make}
 
-皮肤是一个包含位图的 zip 文件，文件名以 `.wsz` 结尾。如果想从默认皮肤的位图开始，请先获取[源代码](https://github.com/power-llama/power-llama)，然后运行：
-
-```bash
-cargo run --example export_skin -- my-skin
-```
-
-皮肤中缺少的部分，会使用默认皮肤的。
+皮肤是一个包含位图的 zip 文件，文件名以 `.wsz` 结尾。[制作自己的主题](/manual/themes#classic)介绍了每个位图的内容，以及如何开始。

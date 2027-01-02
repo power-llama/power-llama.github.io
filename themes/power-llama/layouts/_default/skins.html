@@ -1,16 +1,10 @@
 {{ define "main" }}
+{{- /* Skins of the classic view, then themes of the modern one: front matter of content/<lang>/skins.md. */ -}}
 <div class="wrap page-head"><h1>{{ .Title }}</h1>{{ .Content }}</div>
-<div class="wrap skins">
-{{ range .Params.skins }}
-  <article class="window" id="{{ .id }}">
-    <div class="titlebar"><h2>{{ .name }}</h2></div>
-    {{ partial "shot.html" (dict "name" .shot "caption" .name "bare" true) }}
-    <div class="screen">
-      {{ $.RenderString (dict "display" "block") .text }}
-      {{ if .file }}{{ partial "install.html" (dict "name" .name "address" (printf "%s/skins/raw/refs/heads/main/%s" site.Params.organization .file)) }}{{ else }}<p class="quiet">{{ T "included" }}</p>{{ end }}
-    </div>
-  </article>
-{{ end }}
-</div>
+<div class="wrap page-head" id="classic"><h2>{{ T "classic_view" }}</h2></div>
+{{ partial "looks.html" (dict "page" . "looks" .Params.skins) }}
 {{ with .Params.after }}<div class="wrap page-head">{{ $.RenderString (dict "display" "block") . }}</div>{{ end }}
+<div class="wrap page-head" id="modern"><h2>{{ T "modern_view" }}</h2>{{ .RenderString (dict "display" "block") .Params.modern }}{{ partial "needs-test.html" . }}</div>
+{{ partial "looks.html" (dict "page" . "looks" .Params.themes "class" "large") }}
+{{ with .Params.make }}<div class="wrap page-head">{{ $.RenderString (dict "display" "block") . }}</div>{{ end }}
 {{ end }}

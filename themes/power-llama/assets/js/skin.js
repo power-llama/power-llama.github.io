@@ -7,6 +7,15 @@
   const isLlamelody = () => root.dataset.skin === "llamelody";
   if (read() === "llamelody") root.dataset.skin = "llamelody";
 
+  // Which view the home page shows, kept too.
+  const viewKey = "view";
+  const showView = (view) => {
+    root.dataset.view = view;
+    document.querySelectorAll(".view-switch button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
+  };
+  const readView = () => { try { return localStorage.getItem(viewKey) === "modern" ? "modern" : "classic"; } catch { return "classic"; } };
+  showView(readView());
+
   const show = () => {
     const on = isLlamelody();
     document.querySelectorAll(".skin-switch").forEach((b) => b.setAttribute("aria-checked", on));
@@ -14,6 +23,11 @@
   };
   document.addEventListener("DOMContentLoaded", () => {
     show();
+    showView(root.dataset.view);
+    document.querySelectorAll(".view-switch button").forEach((b) => b.addEventListener("click", () => {
+      showView(b.dataset.view);
+      try { localStorage.setItem(viewKey, b.dataset.view); } catch { /* Only for this page. */ }
+    }));
     document.querySelectorAll(".skin-switch, .skin-toggle").forEach((b) => b.addEventListener("click", () => {
       root.dataset.skin = isLlamelody() ? "default" : "llamelody";
       keep(root.dataset.skin);

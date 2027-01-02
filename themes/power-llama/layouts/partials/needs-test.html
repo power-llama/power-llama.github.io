@@ -1,0 +1,4 @@
+{{- /* The modern view is not in the stable version yet. This goes away by itself with 1.0.0. */ -}}
+{{ if lt (int (index (split hugo.Data.release.version ".") 0)) 1 }}{{ with hugo.Data.test }}
+<p class="quiet"><a href="{{ (site.GetPage "/download").RelPermalink }}#test">{{ T "needs_test" (dict "Version" .version) }}</a></p>
+{{ end }}{{ end }}

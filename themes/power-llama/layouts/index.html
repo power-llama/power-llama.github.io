@@ -12,8 +12,19 @@
     <p class="quiet">{{ T "version" (dict "Version" hugo.Data.release.version) }} · {{ $p.note }}</p>
     <div class="spectrum" aria-hidden="true">{{ range seq 19 }}<i></i>{{ end }}</div>
   </div>
-  {{ partial "shot.html" (dict "name" "player" "caption" $p.shot "first" true "bare" true "class" "only-default") }}
-  {{ partial "shot.html" (dict "name" "llamelody" "caption" $p.shot "bare" true "class" "only-llamelody") }}
+  <div class="hero-view">
+    <div class="hero-pictures">
+      {{ partial "shot.html" (dict "name" "player" "caption" $p.shot "first" true "bare" true "class" "only-default only-classic") }}
+      {{ partial "shot.html" (dict "name" "llamelody" "caption" $p.shot "bare" true "class" "only-llamelody only-classic") }}
+      {{ partial "shot.html" (dict "name" "modern" "caption" $p.shot_modern "bare" true "class" "only-default only-modern") }}
+      {{ partial "shot.html" (dict "name" "modern-llamelody" "caption" $p.shot_modern "bare" true "class" "only-llamelody only-modern") }}
+    </div>
+    <div class="view-switch" role="group" aria-label="{{ T "view" }}">
+      <button type="button" data-view="classic" aria-pressed="true">{{ T "classic" }}</button>
+      <button type="button" data-view="modern" aria-pressed="false">{{ T "modern" }}</button>
+    </div>
+    <div class="only-modern">{{ partial "needs-test.html" . }}</div>
+  </div>
 </section>
 
 <div class="wrap columns">

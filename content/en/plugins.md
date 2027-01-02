@@ -4,9 +4,9 @@ layout: plugins
 menu_weight: 30
 description: The official plugins of Power Llama, to install in a click.
 more:
-  # To remove once this version is out.
+  # To remove once 1.0.0 is out.
   llamas:
-    text: "It needs the version of Power Llama that comes after 1.0.0-beta1: the current ones cannot install it."
+    text: "It needs Power Llama 1.0.0-beta2 or later: the stable version cannot install it yet."
   visualizations:
     manual: visualizations
     shots:

@@ -28,10 +28,4 @@ Skins wurden für kleinere Bildschirme gezeichnet. `Ctrl+D` verdoppelt ihre Grö
 
 ## Einen machen {#make}
 
-Ein Skin ist eine Zip-Datei mit Bitmaps, deren Name auf `.wsz` endet. Um mit denen des Standard-Skins anzufangen, holen Sie sich den [Quellcode](https://github.com/power-llama/power-llama), dann:
-
-```bash
-cargo run --example export_skin -- my-skin
-```
-
-Was einem Skin fehlt, kommt aus dem Standard-Skin.
+Ein Skin ist eine Zip-Datei mit Bitmaps, deren Name auf `.wsz` endet. [Ein eigenes Design machen](/manual/themes#classic) erklärt, was jede enthält und wie man anfängt.

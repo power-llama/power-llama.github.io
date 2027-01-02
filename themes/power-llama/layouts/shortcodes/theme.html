@@ -1,0 +1,2 @@
+{{- /* {{< theme ocean >}}: the description of a theme of shots/themes, which the pictures show too. */ -}}
+{{- transform.Highlight (os.ReadFile (printf "shots/themes/%s/theme.toml" (.Get 0))) "toml" -}}

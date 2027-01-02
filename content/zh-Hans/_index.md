@@ -4,6 +4,7 @@ tagline: 您怀念的音乐播放器。
 lead: Power Llama 用三个小窗口播放您的文件和网络电台，任何经典皮肤都能换上。它是免费的，可在 Linux、Windows 和 macOS 上运行。
 note: 免费、开源、无需账号
 shot: Power Llama 的主窗口、均衡器和播放列表
+shot_modern: Power Llama 的现代视图：一个窗口中包含封面、播放列表和频谱
 reasons:
   - title: 您的音乐
     text: |

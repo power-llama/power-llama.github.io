@@ -13,6 +13,8 @@
 #   wait         in seconds, before the picture
 #   photo        true: keeps all the colors
 #
+# Themes of the modern view are those of skins/, and the folders of shots/themes/
+#
 # The main window is at 40, 40, the equalizer at 40, 156 and the playlist at 40, 272: all are 275 points wide.
 
 [settings]
@@ -29,6 +31,11 @@ bands = [5.5, 4.0, 1.5, -1.5, -3.0, -1.0, 2.0, 4.0, 5.0, 5.5]
 
 [settings.playlist]
 position = [40.0, 272.0]
+
+[settings.modern]  # A shot of it has `settings = { modern = { on = true } }`.
+chosen = true
+position = [40.0, 40.0]
+size = [840.0, 560.0]
 
 [[track]]
 artist = "Pack Animals"
@@ -133,6 +140,47 @@ main_shade = true
 equalizer = { shade = true, position = [40.0, 54.0] }
 playlist = { shade = true, position = [40.0, 68.0] }
 
+# --- The modern view: its names start with `modern`, for the page to cut the corners ---
+
+[shot.modern]
+settings = { modern = { on = true } }
+steps = ["wait 4"]
+crop = [40, 40, 840, 560]
+width = 560
+
+[shot.modern-light]
+settings = { modern = { on = true, theme = "/home/demo/.local/share/power-llama/themes/light.poncho" } }
+steps = ["wait 4"]
+crop = [40, 40, 840, 560]
+width = 560
+
+[shot.modern-llamelody]
+settings = { modern = { on = true, theme = "/home/demo/.local/share/power-llama/themes/llamelody.poncho" } }
+steps = ["wait 4"]
+crop = [40, 40, 840, 560]
+width = 560
+
+[shot.modern-picture]  # A theme made from a single picture.
+settings = { modern = { on = true, theme = "/home/demo/.local/share/power-llama/themes/llamelody.jpg" } }
+steps = ["wait 4"]
+crop = [40, 40, 840, 560]
+width = 560
+
+[shot.modern-ocean]  # The example of the manual.
+settings = { modern = { on = true, theme = "/home/demo/.local/share/power-llama/themes/ocean" } }
+steps = ["wait 4"]
+crop = [40, 40, 840, 560]
+width = 560
+
+[shot.preferences-themes]
+settings = { modern = { on = true } }
+steps = ["click 130 410", "key ctrl+p", "wait 0.7", "focus", "in 90 193", "wait 0.5"]
+
+[shot.new-theme]
+settings = { modern = { on = true } }
+steps = ["click 130 410", "key ctrl+p", "wait 0.7", "focus", "in 90 193", "wait 0.5", "in 260 100", "wait 0.7"]
+photo = true
+
 # --- Menus ---
 
 [shot.menu]
@@ -192,14 +240,14 @@ settings = { replay_gain = { mode = "album" } }
 steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 125"]
 
 [shot.preferences-visualizer]
-steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 193"]
+steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 210"]
 
 # --- Plugins ---
 
 [shot.preferences-plugins]
 settings = { auto_update_plugins = true }
 plugins = ["modules", "visualizations"]
-steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 210", "wait 1.5"]
+steps = ["click 177 47", "key ctrl+p", "wait 0.7", "focus", "in 90 227", "wait 1.5"]
 
 [shot.preferences-effects]
 plugins = ["sound-effects"]

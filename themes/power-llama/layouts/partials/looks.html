@@ -1,0 +1,14 @@
+{{- /* Skins or themes, with their links to install them: dict "page" "looks" "class". */ -}}
+<div class="wrap skins {{ .class }}">
+{{ $page := .page }}
+{{ range .looks }}
+  <article class="window" id="{{ .id }}">
+    <div class="titlebar"><h3>{{ .name }}</h3></div>
+    {{ partial "shot.html" (dict "name" .shot "caption" .name "bare" true) }}
+    <div class="screen">
+      {{ $page.RenderString (dict "display" "block") .text }}
+      {{ if .file }}{{ partial "install.html" (dict "name" .name "address" (printf "%s/skins/raw/refs/heads/main/%s" site.Params.organization .file)) }}{{ else }}<p class="quiet">{{ T "included" }}</p>{{ end }}
+    </div>
+  </article>
+{{ end }}
+</div>

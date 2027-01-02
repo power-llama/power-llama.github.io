@@ -1,0 +1,56 @@
+name = "Ocean"
+author = "You"
+
+[colors]
+background = "#0b2733"
+accent = "#4fd1c5"
+# Names of our own, used below.
+coral = "#ff8a65"
+foam = "#e0f7fa"
+
+[window]
+background = { from = "#124e61", to = "background", angle = 180 }
+rounding = 16
+
+[cover]
+border = { color = "foam", width = 3 }
+rounding = 24
+
+[playlist]
+background = { color = "surface", opacity = 0.7 }
+rounding = 4
+line_rounding = 0
+odd = "#ffffff08"
+playing = { background = { from = "accent", to = "#2a9d93", angle = 90 }, color = "on_accent" }
+
+[controls]
+background = { image = "waves.png", tile = true }
+
+[main_button]
+background = { image = "buoy.png" }
+color = "#3e1408"
+
+[position]
+size = 10
+before = { from = "accent", to = "coral", angle = 90 }
+after = "#00000060"
+rounding = 5
+handle = { background = "foam", size = 18, rounding = 4 }
+
+[volume]
+before = "coral"
+after = "#00000060"
+
+[spectrum]
+count = 16
+gap = 4
+rounding = 4
+bars = [{ from = "coral", to = "accent", angle = 180 }]
+peaks = "foam"
+
+# Only the small player: it has less room.
+[small.window]
+background = "background"
+
+[small.cover]
+rounding = 8

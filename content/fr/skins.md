@@ -2,7 +2,7 @@
 title: Thèmes
 layout: skins
 menu_weight: 40
-description: Les thèmes officiels de Power Llama, à installer en un clic.
+description: Les thèmes officiels de Power Llama, classiques et modernes, à installer en un clic.
 skins:
   - id: default
     name: Power Llama
@@ -22,5 +22,26 @@ after: |
   ## Tous les thèmes classiques
 
   Power Llama charge aussi les thèmes Winamp classiques (`.wsz`), qui se comptent par milliers. Déposez-en un sur la fenêtre, ou ouvrez-le depuis le menu : le [manuel](/manual/skins) explique comment. Les thèmes modernes (`.wal`) ne sont pas pris en charge.
+modern: |
+  Une seule fenêtre, que l'on peut redimensionner, avec les pochettes et ses propres thèmes, des fichiers `.poncho`. Les thèmes classiques n'habillent que la vue classique.
+themes:
+  - id: dark
+    name: Sombre
+    shot: modern
+    text: Celui que vous voyez en premier. Les couleurs du thème classique par défaut, sans ses pixels.
+  - id: light
+    name: Clair
+    shot: modern-light
+    file: modern/light/light.poncho
+    text: Pour ceux qui préfèrent des textes sombres sur un fond clair.
+  - id: modern-llamelody
+    name: Llamelody
+    shot: modern-llamelody
+    file: modern/llamelody/llamelody.poncho
+    text: Encore son poncho. Sa bande est le curseur de la position, son fermoir le bouton principal, et ses franges le bord de la fenêtre.
+make: |
+  ## Créez le vôtre {#make}
+
+  Une image suffit pour un thème moderne, et un fichier texte change tout le reste. Les thèmes classiques se dessinent pixel par pixel. Le manuel explique [les trois façons](/manual/themes), avec des exemples.
 ---
 *Installer* ouvre Power Llama, qui met le thème aussitôt.

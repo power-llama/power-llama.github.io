@@ -4,6 +4,7 @@ tagline: The music player you missed.
 lead: Power Llama plays your files and Internet radios in three small windows that wear any classic skin. It is free, and runs on Linux, Windows and macOS.
 note: free, open source, no account
 shot: The main window, the equalizer and the playlist of Power Llama
+shot_modern: "The modern view of Power Llama: a single window, with the cover, the playlist and the spectrum"
 reasons:
   - title: Your music
     text: |

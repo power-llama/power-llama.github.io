@@ -28,10 +28,4 @@ Power Llama は、Winamp のクラシックスキン（`.wsz`）を読み込み�
 
 ## スキンを作る {#make}
 
-スキンは、ビットマップ画像の入った zip ファイルで、名前の末尾は `.wsz` です。標準のスキンの画像をもとに作るには、[ソースコード](https://github.com/power-llama/power-llama)を入手して、次のコマンドを実行します。
-
-```bash
-cargo run --example export_skin -- my-skin
-```
-
-スキンに足りない部分は、標準のスキンが補います。
+スキンは、ビットマップ画像の入った zip ファイルで、名前の末尾は `.wsz` です。それぞれの画像の内容と始め方は、[テーマを自分で作る](/manual/themes#classic)で説明しています。

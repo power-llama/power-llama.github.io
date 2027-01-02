@@ -4,6 +4,7 @@ tagline: El reproductor de música que echaba de menos.
 lead: Power Llama reproduce sus archivos y las radios de Internet en tres ventanas pequeñas que se visten con cualquier tema clásico. Es gratuito y funciona en Linux, Windows y macOS.
 note: gratuito, de código abierto, sin cuenta
 shot: La ventana principal, el ecualizador y la lista de reproducción de Power Llama
+shot_modern: "La vista moderna de Power Llama: una sola ventana, con la carátula, la lista de reproducción y el espectro"
 reasons:
   - title: Su música
     text: |
